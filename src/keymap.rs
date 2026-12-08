@@ -236,7 +236,11 @@ pub fn help(cx: &App) -> AnyElement {
             div()
                 .text_size(u(12.))
                 .text_color(t.text_secondary)
-                .child(format!("Change them in {} (format as assets/keymap.json, restart to apply).", path().display())),
+                .child(format!(
+                    "Commander {} · Change them in {} (format as assets/keymap.json, restart to apply).",
+                    env!("CARGO_PKG_VERSION"),
+                    path().display()
+                )),
         )
         .into_any_element()
 }

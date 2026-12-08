@@ -175,7 +175,7 @@ a voľné miesto), `jiff` alebo `chrono` (formát dátumu). Ďalšie pridávať,
 | 3 | Task engine | copy/move/delete/trash/mkdir/rename, pás úloh, detail, konflikty, zrušenie. **Testy proti tempdir** (prepis, keep both, zrušenie v polovici, move medzi zväzkami) | 2–3 týž. | ✅ |
 | 4 | Viewer | text + syntax + kódovanie, veľké súbory, hex, obrázky | 2 týž. | ✅ |
 | 5 | Places, config, témy, externé aplikácie, auto-refresh | body 3.7–3.10, dark a light téma | 1–2 týž. | ✅ |
-| 6 | Balenie a release | tar.gz + install.sh, Windows installer, macOS dmg, verzovanie, changelog | 1 týž. | ⏳ chýba |
+| 6 | Balenie a release | tar.gz + install.sh, Windows installer, macOS dmg, verzovanie, changelog | 1 týž. | ✅ (Windows/macOS čaká na prvý beh v CI) |
 
 **Spolu približne 10–13 týždňov** do v1. Pre tím z JVM, ktorý sa Rust ešte učí, počítaj zhruba 1,5×.
 
@@ -196,7 +196,8 @@ takže nie je čo ukladať (presunuté do fázy 15).
 - **F9** spoľahlivo: terminál dostane priečinok explicitne (`--working-directory`),
   `{dir}` v nastavení, chyba sa ukáže, keď žiaden terminál nie je.
 
-**Do vydania v1 ostáva:** fáza 6 (balenie).
+**Do vydania v1 ostáva:** pushnúť tag `v1.0.0` a skontrolovať balíky z CI na Windows a macOS
+(fáza 6 je hotová, inštalátory sa dajú postaviť len na ich OS).
 
 **Refaktor (december 2026):** `main.rs` rozdelený (actions, dialógy, externé programy, úlohy),
 viewer rozdelený na načítanie / zvýraznenie / UI, UI volá disk len cez `fs.rs`. Opravené:
@@ -382,19 +383,25 @@ Najväčšia architektonická zmena po v1, preto ide pred sieť a nástroje.
 1. ~~**Strata konfigurácie**~~ opravené: pokazený config.json sa odloží ako `config.json.bak`
    a ukáže sa chyba.
 2. **Build na Linuxe** potrebuje `libxkbcommon-x11-devel` aj na Waylande, lebo gpui-component
-   zapína GPUI s X11. Treba to uviesť v README a v install návode.
+   zapína GPUI s X11 (je v README). Hotový balík potrebuje len bežné knižnice, `install.sh`
+   upozorní, ak niektorá chýba.
 3. **Ctrl+\\** sa na slovenskom a českom rozložení stlačiť nedá (\\ je AltGr+Q). Pridať druhú
    predvolenú skratku, napr. Ctrl+Shift+B.
 4. **Zoom:** title bar a toolbar sa nezväčšujú (pevná výška v gpui-component), textové polia len
    čiastočne. F3 viewer má vlastný zoom.
 5. ~~**Text v hlavičke viewera**~~ opravené: skratky sa berú z keymapy.
 6. **Windows a macOS** sa zatiaľ iba kompilujú v CI, ručne neoverené: skryté a systémové súbory,
-   F9, junctions pri kopírovaní (poznámka v `tasks.rs`).
+   F9, junctions pri kopírovaní (poznámka v `tasks.rs`), inštalátor, ikona v `.exe`. Balíky nie sú
+   podpísané (fáza 16), macOS len pre Apple silicon.
 7. **Viewer reže veľmi dlhé riadky** (poznámka vo `viewer/content.rs`), minifikovaný 1 MB súbor sa
    zobrazí skrátene.
 8. **Žiadne UI testy:** testy pokrývajú triedenie, task engine, keymapu a strom záložiek.
    Klávesové toky treba overovať ručne (fáza 16).
 9. **GPUI nemá prístupnosť** (čítačky obrazovky). Sledovať vývoj v Zede, sami to neriešiť.
+10. **Licencie pred verejným vydaním:** projekt zatiaľ nemá vlastnú licenciu (rozhodnutie autora).
+    Balíky obsahujú licencie fontov a ikon, ale nie texty licencií Rust knižníc (MIT/Apache ich
+    vyžadujú pri šírení binárky). Riešenie: `cargo about generate` → `THIRD-PARTY.html` v `dist.sh`
+    a v inštalátoroch.
 
 ---
 

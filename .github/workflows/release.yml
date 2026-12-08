@@ -1,0 +1,54 @@
+name: release
+# git tag v1.0.0 && git push origin v1.0.0 → GitHub Release with the Linux tar.gz, Windows installer and macOS dmg.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  linux:
+    # the oldest supported Ubuntu, so the binary also runs on distributions with an older glibc
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y libxkbcommon-x11-dev libxcb1-dev libvulkan-dev libwayland-dev libfontconfig1-dev libfreetype-dev
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - run: packaging/linux/dist.sh
+      - uses: actions/upload-artifact@v4
+        with: { name: linux, path: dist/*.tar.gz }
+
+  installers:
+    strategy:
+      matrix:
+        include:
+          - { os: windows-latest, format: nsis, files: target/release/*-setup.exe }
+          - { os: macos-latest, format: dmg, files: target/release/*.dmg } # Apple silicon
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo install cargo-packager --version 0.11.8 --locked
+      - run: cargo packager --release --formats ${{ matrix.format }}
+      - uses: actions/upload-artifact@v4
+        with: { name: '${{ matrix.format }}', path: '${{ matrix.files }}' }
+
+  publish:
+    needs: [linux, installers]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tag matches the version in Cargo.toml
+        run: test "${GITHUB_REF_NAME#v}" = "$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -n1)"
+      - name: Release notes from CHANGELOG.md
+        run: |
+          awk -v v="${GITHUB_REF_NAME#v}" '/^## \[/ { p = index($0, "[" v "]") > 0; next } /^\[.*\]: / { p = 0 } p' CHANGELOG.md > notes.md
+          test -s notes.md
+      - uses: actions/download-artifact@v4
+        with: { path: out, merge-multiple: true }
+      - run: gh release create "$GITHUB_REF_NAME" --title "Commander ${GITHUB_REF_NAME#v}" --notes-file notes.md out/*
+        env:
+          GH_TOKEN: ${{ github.token }}

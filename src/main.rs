@@ -1,3 +1,6 @@
+// No console window next to the app on Windows.
+#![cfg_attr(windows, windows_subsystem = "windows")]
+
 mod actions;
 mod config;
 mod dialog;
@@ -863,6 +866,10 @@ impl Workspace {
 }
 
 fn main() {
+    if std::env::args().nth(1).as_deref() == Some("--version") {
+        println!("commander {}", env!("CARGO_PKG_VERSION"));
+        return;
+    }
     Application::new().with_assets(Assets).run(|cx: &mut App| {
         gpui_component::init(cx);
         cx.text_system()

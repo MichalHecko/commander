@@ -1,6 +1,19 @@
 # Commander
 
-Dvojpanelový správca súborov (Rust + GPUI), verzia 1 podľa [PLAN.md](PLAN.md).
+Dvojpanelový správca súborov (Rust + GPUI), verzia 1 podľa [PLAN.md](PLAN.md). Zmeny: [CHANGELOG.md](CHANGELOG.md).
+
+## Inštalácia
+
+Balíky sú v [Releases](https://github.com/MichalHecko/commander/releases).
+
+- **Linux:** rozbaliť `commander-<verzia>-linux-x86_64.tar.gz` a spustiť `./install.sh`. Nainštaluje
+  do `~/.local` (s `--system` do `/usr/local`, ako root), pridá položku do menu aplikácií
+  a upozorní, ak chýba knižnica. `./install.sh --uninstall` ho odstráni, nastavenia ostanú.
+- **Windows:** `Commander_<verzia>_x64-setup.exe`, inštaluje len pre aktuálneho používateľa (bez admina).
+  Inštalátor nie je podpísaný, SmartScreen sa preto spýta: „Ďalšie informácie“ → „Spustiť aj tak“.
+- **macOS (Apple silicon):** `Commander_<verzia>_aarch64.dmg`, pretiahnuť do Applications. Aplikácia
+  nie je podpísaná, prvé spustenie: pravým tlačidlom → Otvoriť, alebo
+  `xattr -dr com.apple.quarantine /Applications/Commander.app`.
 
 ## Build
 
@@ -11,6 +24,12 @@ cargo test            # triedenie + task engine proti temp adresárom
 ```
 
 Windows a macOS nepotrebujú nič navyše. CI stavia všetky tri OS.
+
+**Vydanie verzie:** zvýšiť `version` v Cargo.toml, pridať sekciu do CHANGELOG.md, potom
+`git tag v1.0.0 && git push origin v1.0.0`. Workflow `release.yml` postaví balíky pre všetky tri OS
+a vytvorí GitHub Release (text zo CHANGELOG.md). Lokálne: `packaging/linux/dist.sh` vyrobí tar.gz
+do `dist/`, `cargo packager --release` inštalátor pre aktuálny OS. Ikony sa generujú
+z `assets/app-icon.svg` skriptom `packaging/icons/make.sh`.
 
 ## Klávesy
 

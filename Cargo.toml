@@ -1,7 +1,8 @@
 [package]
 name = "commander"
-version = "0.1.0"
+version = "1.0.0"
 edition = "2024"
+description = "Dual-panel file manager"
 
 [dependencies]
 gpui = "=0.2.2"
@@ -21,6 +22,18 @@ sysinfo = { version = "0.31", default-features = false, features = ["disk"] }
 chrono = "0.4"
 smol = "2"
 
+# Windows installer and macOS .dmg: `cargo packager --release` (CI does it on a v* tag, see release.yml).
+[package.metadata.packager]
+product-name = "Commander"
+identifier = "io.github.michalhecko.commander"
+category = "Utility"
+before-packaging-command = "cargo build --release --locked"
+icons = ["packaging/icons/*.png"]
+
+[package.metadata.packager.nsis]
+installer-icon = "packaging/icons/commander.ico"
+installer-mode = "currentUser" # no admin rights needed
+
 [profile.release]
 lto = "thin"
 strip = true
@@ -28,3 +41,6 @@ strip = true
 [patch.crates-io]
 # xattr 0.2.3 (via gpui -> zed-async-tar) uses libc::ENOATTR, removed for Linux in libc 0.2.190
 xattr = { path = "patches/xattr" }
+
+[target."cfg(windows)".build-dependencies]
+winresource = "0.1.34"

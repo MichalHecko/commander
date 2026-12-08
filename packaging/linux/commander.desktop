@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Commander
+GenericName=File Manager
+Comment=Dual-panel file manager
+Exec=commander
+Icon=commander
+Terminal=false
+Categories=System;FileTools;FileManager;
+Keywords=files;folders;file manager;commander;
+StartupWMClass=commander
+StartupNotify=true
