@@ -1,0 +1,132 @@
+[
+  {
+    "context": "Workspace",
+    "bindings": {
+      "f1": "Help",
+      "tab": "SwitchPanel",
+      "ctrl-u": "SwapPanels",
+      "ctrl-o": "SyncPanels",
+      "ctrl-left": "OpenLeft",
+      "ctrl-right": "OpenRight",
+      "alt-left": "Back",
+      "alt-right": "Forward",
+      "ctrl-l": "EditPath",
+      "alt-.": "ToggleHidden",
+      "ctrl-.": "ToggleHidden",
+      "alt-1": "SortByName",
+      "alt-2": "SortBySize",
+      "alt-3": "SortByModified",
+      "alt-4": "SortByPerms",
+      "ctrl-s": "QuickFilter",
+      "ctrl-r": "Refresh",
+      "ctrl-t": "NewTab",
+      "ctrl-up": "OpenInNewTab",
+      "ctrl-w": "CloseTab",
+      "ctrl-tab": "NextTab",
+      "ctrl-shift-tab": "PrevTab",
+      "f2": "Rename",
+      "f3": "View",
+      "f4": "Edit",
+      "shift-f4": "NewFile",
+      "f5": "CopyFiles",
+      "f6": "MoveFiles",
+      "f7": "MkDir",
+      "f8": "Trash",
+      "delete": "Trash",
+      "shift-f8": "Delete",
+      "shift-delete": "Delete",
+      "f9": "Terminal",
+      "f10": "Exit",
+      "alt-f1": "Places",
+      "ctrl-d": "Bookmark",
+      "ctrl-\\": "Bookmarks",
+      "ctrl-=": "ZoomIn",
+      "ctrl-+": "ZoomIn",
+      "ctrl--": "ZoomOut",
+      "ctrl-0": "ZoomReset",
+      "escape": "Cancel"
+    }
+  },
+  {
+    "bindings": {
+      "secondary-q": "Quit"
+    }
+  },
+  {
+    "context": "FileList",
+    "bindings": {
+      "up": "CursorUp",
+      "down": "CursorDown",
+      "shift-up": "SelectUp",
+      "shift-down": "SelectDown",
+      "pageup": "PageUp",
+      "pagedown": "PageDown",
+      "home": "CursorHome",
+      "end": "CursorEnd",
+      "space": "ToggleMark",
+      "insert": "ToggleMark",
+      "secondary-a": "MarkAll",
+      "enter": "Open",
+      "backspace": "GoUp"
+    }
+  },
+  {
+    "context": "Viewer",
+    "bindings": {
+      "escape": "Cancel",
+      "f3": "Cancel",
+      "q": "Cancel",
+      "t": "ToggleText",
+      "h": "ToggleHex",
+      "+": "ZoomIn",
+      "=": "ZoomIn",
+      "-": "ZoomOut",
+      "0": "ZoomReset",
+      "up": "CursorUp",
+      "down": "CursorDown",
+      "pageup": "PageUp",
+      "pagedown": "PageDown",
+      "space": "PageDown",
+      "home": "CursorHome",
+      "end": "CursorEnd"
+    }
+  },
+  {
+    "context": "Overlay",
+    "bindings": {
+      "escape": "Cancel"
+    }
+  },
+  {
+    "context": "Dialog",
+    "bindings": {
+      "enter": "Confirm"
+    }
+  },
+  {
+    "context": "PlacesList",
+    "bindings": {
+      "up": "CursorUp",
+      "down": "CursorDown",
+      "enter": "Confirm",
+      "backspace": "GoUp",
+      "left": "GoUp",
+      "ctrl-d": "AddBookmark",
+      "insert": "AddBookmark",
+      "f7": "NewSubmenu",
+      "f2": "RenameBookmark",
+      "delete": "RemoveBookmark",
+      "f8": "RemoveBookmark",
+      "ctrl-up": "MoveBookmarkUp",
+      "ctrl-down": "MoveBookmarkDown",
+      "ctrl-x": "CutBookmark",
+      "ctrl-v": "PasteBookmark"
+    }
+  },
+  {
+    "context": "Help",
+    "bindings": {
+      "f1": "Cancel"
+    }
+  }
+]

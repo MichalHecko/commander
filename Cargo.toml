@@ -1,0 +1,30 @@
+[package]
+name = "commander"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+gpui = "=0.2.2"
+gpui-component = "=0.5.1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+dirs = "6"
+notify = "7"
+trash = "5"
+open = "5"
+syntect = { version = "5", default-features = false, features = ["default-fancy"] }
+two-face = { version = "0.4", default-features = false, features = ["syntect-fancy"] }
+encoding_rs = "0.8"
+chardetng = "0.1"
+memmap2 = "0.9"
+sysinfo = { version = "0.31", default-features = false, features = ["disk"] }
+chrono = "0.4"
+smol = "2"
+
+[profile.release]
+lto = "thin"
+strip = true
+
+[patch.crates-io]
+# xattr 0.2.3 (via gpui -> zed-async-tar) uses libc::ENOATTR, removed for Linux in libc 0.2.190
+xattr = { path = "patches/xattr" }
